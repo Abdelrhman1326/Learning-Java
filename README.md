@@ -1,6 +1,6 @@
 # Learning Java
 
-![](./assets/Neon%20Java%20Waves%20Header.png)
+![](./assets/Java%20Duke%20Mascot%20Banner.png)
 
 ### Topics
 [Generic Invariance in Nested Data Structures (Nested Generics)](./generic_invariance_nested_generics.md)  
