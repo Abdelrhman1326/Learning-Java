@@ -1,6 +1,6 @@
 # Java Collections Tutorial: Arrays, Containers, Methods & Streams
 
-## 2. Arrays vs collections
+## 1. Arrays vs collections
 
 **Plain array**: fixed size, can hold primitives, has `.length` (a field, not a method):
 ```java
@@ -30,7 +30,7 @@ int[] d = Arrays.copyOfRange(b, 1, 3);
 ```
 Sorting an object array in reverse requires boxed types: `Integer[] x; Arrays.sort(x, Collections.reverseOrder());`
 
-## 3. Converting between them
+## 2. Converting between them
 
 ```java
 // Integer[] -> List
@@ -55,7 +55,7 @@ List<Integer> l5 = new ArrayList<>(s);
 ```
 `Arrays.asList(intArray)` does **not** give `List<Integer>`. It gives a `List<int[]>` with one element, which is a common trap.
 
-## 4. The containers and their methods
+## 3. The containers and their methods
 
 ### ArrayList (vector)
 ```java
@@ -143,7 +143,7 @@ tm.floorKey(5);  tm.ceilingKey(5);
 tm.firstEntry();  tm.pollFirstEntry();
 ```
 
-## 5. Iteration and algorithms
+## 4. Iteration and algorithms
 
 ```java
 for (int x : v) {...}                    // range-for
@@ -173,7 +173,7 @@ people.sort(Comparator.comparing(Person::getAge)
                       .thenComparing(Person::getName));
 ```
 
-## 6. Stream API
+## 5. Stream API
 
 A stream is a **pipeline**: source → intermediate ops (lazy) → terminal op (triggers execution). It doesn't modify the source, which is similar to C++20 ranges.
 
