@@ -41,13 +41,19 @@ List<Integer> l3 = List.of(1, 2, 3);                 // immutable
 
 // int[] -> List<Integer>  (primitives need boxing)
 int[] p = {1, 2, 3};
-List<Integer> l4 = Arrays.stream(p).boxed().collect(Collectors.toList());
+List<Integer> a = Arrays.stream(p).boxed().toList();
+a.add(4);   // UnsupportedOperationException (unmodifiable)
+// or
+List<Integer> b = Arrays.stream(p).boxed().collect(Collectors.toList());
+b.add(4);   // works (in practice you get an ArrayList)
 
 // List<Integer> -> Integer[]
 Integer[] arr2 = l2.toArray(new Integer[0]);
 
 // List<Integer> -> int[]
 int[] p2 = l2.stream().mapToInt(Integer::intValue).toArray();
+// it's also equivalent to:
+int[] p2 = l2.stream().mapToInt(i -> i.intValue()).toArray();
 
 // Set <-> List
 Set<Integer> s = new HashSet<>(l2);
@@ -73,6 +79,27 @@ v.addAll(other);
 v.subList(1, 3);       // view of [1,3)
 Collections.sort(v);   // or v.sort(null);
 ```
+
+Unlike primitive arrays, `ArrayList` has no literal syntax like `{1, 2, 3}`. It is a class, so we create it
+with a constructor. To start it with values, we pass an existing collection to the constructor and the
+elements are copied into the new list.
+
+The `ArrayList` constructor accepts any `Collection` (a `List`, `Set`, `Deque`, ...), not only another `ArrayList`.
+
+To initialize with values, pass them to `List.of()` (an immutable list) and give that to the constructor:
+```java
+ArrayList<Integer> arrayList = new ArrayList<>(List.of(1, 2, 3));
+
+// the constructor can also take another ArrayList, which makes an independent copy:
+ArrayList<Integer> copy = new ArrayList<>(arrayList);
+
+// to convert a primitive array, box it into a stream, turn it into a list, then pass it to the constructor:
+int[] array = {1, 2, 3, 4, 5};
+ArrayList<Integer> secondCopy = new ArrayList<>(Arrays.stream(array).boxed().toList());
+```
+The lists returned by `List.of()` and `.toList()` are immutable, but that doesn't matter here: the
+`ArrayList` copies their elements into its own storage, so the result can be modified freely.
+
 
 ### ArrayDeque (deque / stack / queue)
 ```java
