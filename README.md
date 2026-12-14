@@ -1,8 +1,8 @@
 # Learning Java
 
 ### Topics
-[Generic Invariance in Nested Data Structures (Nested Generics)](./generic_invariance_nested_generics.md)  
-[Iteration in Java: Iterable and Non-Iterable Types](./java_iteration_iterable_and_non_iterable.md)  
+[Generic Invariance in Nested Data Structures (Nested Generics)](./content/generic_invariance_nested_generics.md)  
+[Iteration in Java: Iterable and Non-Iterable Types](./content/java_iteration_iterable_and_non_iterable.md)  
 
 ### Appendices
 A.1: [Java Collections for C++ STL Users](./content/Java%20Collections%20for%20C++%20STL%20Users.md)  
